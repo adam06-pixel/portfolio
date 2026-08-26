@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adam Halym | Professional Portfolio</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --text-color: #0b0b0b;
+            --bg-color: #f4f6f8;
+            --card-bg: #ffffff;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --light-gray: #f4f6f8;
+            --hover-color: #555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding-top: 80px;
+            padding-bottom: 50px;
+        }
+
+        body.lang-en, body.lang-it, body.lang-fr {
+            font-family: 'Poppins', sans-serif;
+        }
+        body.lang-ar {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* ===== شريط التنقل ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            position: relative;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding-bottom: 5px;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--text-color);
+            transition: width 0.3s ease;
+        }
+
+        .navbar .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .navbar .nav-links a:hover {
+            color: var(--hover-color);
+        }
+
+        .navbar .nav-links a.active::after {
+            width: 100%;
+            background-color: var(--text-color);
+        }
+
+        .navbar .nav-links a.active {
+            color: var(--text-color);
+            font-weight: 800;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 5px;
+            border-radius: 30px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--text-color);
+            padding: 4px 10px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .lang-btn.active {
+            background: var(--text-color);
+            color: #ffffff;
+        }
+
+        /* ===== الواجهة الأولى ===== */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            width: 100%;
+            animation: fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .profile-wrapper {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 30px auto;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 6px solid #ffffff;
+        }
+
+        .profile-wrapper::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            animation: borderPulse 4s infinite ease-in-out;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .profile-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            display: block;
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #000;
+            margin-bottom: 40px;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 4px;
+            height: 45px;
+            background-color: #000;
+            animation: blink 0.8s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--text-color);
+            background: transparent;
+            color: var(--text-color);
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--text-color);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #2a2a2a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-color);
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== الأقسام العامة ===== */
+        .section {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 50px;
+            background: var(--card-bg);
+            border-radius: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h3 {
+            font-size: 2.5rem;
+            color: var(--text-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h3::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--text-color);
+            border-radius: 5px;
+        }
+
+        /* ===== أرقام الإنجازات ===== */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background: var(--light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-box i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--text-color);
+        }
+
+        .stat-label {
+            color: #555;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* ===== قسم الخبرات ===== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: var(--border-color);
+            top: 0;
+            bottom: 0;
+            right: 20px;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            padding: 10px 40px 10px 10px;
+            position: relative;
+            width: 100%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ffffff;
+            border: 4px solid var(--text-color);
+            top: 20px;
+            right: 10px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            padding: 25px 30px;
+            background: var(--light-gray);
+            position: relative;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-left: 20px;
+            width: 100%;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-content h4 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .timeline-content .company {
+            font-weight: 700;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content .period {
+            display: inline-block;
+            background: var(--text-color);
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 10px 0;
+            font-weight: 700;
+        }
+
+        .timeline-content ul {
+            margin-top: 10px;
+            padding-right: 20px;
+            color: #555;
+        }
+
+        .timeline-content ul li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ===== الشهادات ===== */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .cert-card {
+            background: var(--light-gray);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .cert-card i {
+            font-size: 3rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        /* ===== المهارات ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        /* ===== آراء العملاء (4 عملاء) ===== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial {
+            background: var(--light-gray);
+            border-radius: 20px;
+            padding: 30px;
+            border-left: 6px solid var(--text-color);
+        }
+
+        .testimonial h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .testimonial p {
+            color: #555;
+            margin-top: 10px;
+        }
+
+        /* ===== نموذج الاتصال ===== */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--light-gray);
+            color: var(--text-color);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--text-color);
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--text-color);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== الفوتر ===== */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+        }
+
+        footer .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        footer .social-icons a {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+            font-size: 1.8rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        footer .social-icons a:hover {
+            background: var(--text-color);
+            color: #ffffff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===== زر العودة للأعلى ===== */
+        #toTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--text-color);
+            color: #ffffff;
+            font-size: 20px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: all 0.3s;
+        }
+
+        #toTop:hover {
+            transform: translateY(-5px);
+        }
+
+        /* ===== التجاوب ===== */
+        @media (max-width: 1024px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px;
+            }
+
+            .navbar .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 { font-size: 2.5rem; }
+            .hero h2 { font-size: 1.5rem; white-space: normal; min-height: 80px; }
+            .btn { padding: 10px 24px; font-size: 1rem; }
+            .profile-wrapper { width: 180px; height: 180px; }
+            .skills-grid { grid-template-columns: 1fr; }
+
+            .timeline::after {
+                right: 10px;
+            }
+
+            .timeline-item {
+                padding: 10px 30px 10px 10px;
+            }
+
+            .timeline-item::after {
+                right: 0px;
+            }
+
+            .timeline-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body class="lang-ar">
+
+    <!-- ===== شريط التنقل ===== -->
+    <nav class="navbar">
+        <a href="#home" class="logo">Adam</a>
+        <ul class="nav-links">
+            <li><a href="#about" data-i18n="nav_about">عني</a></li>
+            <li><a href="#experience" data-i18n="nav_experience">الخبرات</a></li>
+            <li><a href="#certifications" data-i18n="nav_certifications">الشهادات</a></li>
+            <li><a href="#skills" data-i18n="nav_skills">المهارات</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">تواصل</a></li>
+        </ul>
+        <div class="lang-switcher">
+            <button class="lang-btn" onclick="changeLanguage('en')">EN</button>
+            <button class="lang-btn" onclick="changeLanguage('it')">IT</button>
+            <button class="lang-btn" onclick="changeLanguage('fr')">FR</button>
+            <button class="lang-btn active" onclick="changeLanguage('ar')">عربي</button>
+        </div>
+    </nav>
+
+    <!-- ===== الواجهة الأولى ===== -->
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <div class="profile-wrapper">
+                <img src="adam.png" alt="Adam Halym">
+            </div>
+            
+            <h1 data-i18n="name">آدم حليم</h1>
+            
+            <h2>
+                <span id="typed-text" style="font-weight: 900;"></span>
+                <span class="typing-cursor"></span>
+            </h2>
+
+            <div class="hero-buttons">
+                <a href="https://www.linkedin.com/in/adam-halym-3026343aa" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-linkedin"></i> <span data-i18n="linkedin">لينكد إن</span>
+                </a>
+                <a href="#about" class="btn btn-secondary">
+                    <i class="fas fa-user"></i> <span data-i18n="about_btn">من أنا</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== قسم نبذة عني + الإنجازات ===== -->
+    <section id="about" class="section">
+        <div class="section-title">
+            <h3 data-i18n="about_title">نبذة عني</h3>
+        </div>
+        <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto; color: #444;" data-i18n="about_text">
+            أنا آدم حليم، محترف متميز في مجال تكنولوجيا المعلومات والاتصالات مع 4 سنوات من الخبرة الفعلية في دعم العملاء، التواصل المؤسسي، وحلول الأعمال الرقمية. أجمع بين الشهادات العالمية والمهارات الميدانية لتحويل التحديات التقنية إلى حلول مبتكرة.
+        </p>
+
+        <div class="stats-container">
+            <div class="stat-box">
+                <i class="fas fa-briefcase"></i>
+                <div class="stat-number" data-target="4">0</div>
+                <div class="stat-label" data-i18n="stat_years">سنوات الخبرة</div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-users"></i>
+                <div class="stat-number" data-target="120">0</div>
+                <div class="stat-label" data-i18n="stat_clients">عميل سعيد</div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-trophy"></i>
+                <div class="stat-number" data-target="18">0</div>
+                <div class="stat-label" data-i18n="stat_certs">شهادة معتمدة</div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-project-diagram"></i>
+                <div class="stat-number" data-target="50">0</div>
+                <div class="stat-label" data-i18n="stat_projects">مشروع مكتمل</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم الخبرات ===== -->
+    <section id="experience" class="section">
+        <div class="section-title">
+            <h3 data-i18n="experience_title">الخبرات والمشاريع القوية</h3>
+        </div>
+        
+        <div class="timeline">
+            <!-- المشروع 1 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4 data-i18n="exp1_title">قيادة الدعم الفني المتقدم لشركة TechFlow</h4>
+                    <span class="company" data-i18n="exp1_company">TechFlow Solutions</span>
+                    <div class="period" data-i18n="exp1_period">2025 - حتى الآن</div>
+                    <ul>
+                        <li data-i18n="exp1_desc1">إدارة فريق دعم فني مكون من 15 مهندساً لخدمة أكثر من 3000 عميل وشركة.</li>
+                        <li data-i18n="exp1_desc2">تقليل زمن حل المشاكل التقنية (MTTR) بنسبة 60% من خلال نظام تذاكر متطور.</li>
+                        <li data-i18n="exp1_desc3">تحسين معدل رضا العملاء (CSAT) إلى 98% عبر تطوير سياسات الدعم الاستباقي.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- المشروع 2 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4 data-i18n="exp2_title">بناء نظام إدارة علاقات العملاء (CRM)</h4>
+                    <span class="company" data-i18n="exp2_company">Atlas Business Group</span>
+                    <div class="period" data-i18n="exp2_period">2024 - 2025</div>
+                    <ul>
+                        <li data-i18n="exp2_desc1">تصميم وبناء نظام CRM مخصص يدمج جميع قنوات التواصل مع العملاء.</li>
+                        <li data-i18n="exp2_desc2">أتمتة عمليات المتابعة والتذكير، مما رفع كفاءة الفريق بنسبة 45%.</li>
+                        <li data-i18n="exp2_desc3">تدريب 50 موظفاً على استخدام النظام الجديد وضمان اعتماده بالكامل.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- المشروع 3 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4 data-i18n="exp3_title">إعادة هيكلة الدعم الفني لشركة NovaTech</h4>
+                    <span class="company" data-i18n="exp3_company">NovaTech Solutions</span>
+                    <div class="period" data-i18n="exp3_period">2023 - 2024</div>
+                    <ul>
+                        <li data-i18n="exp3_desc1">تحليل وتشخيص المشاكل المتكررة في البنية التحتية وتقديم حلول جذرية.</li>
+                        <li data-i18n="exp3_desc2">خفض تكاليف الدعم التشغيلي بنسبة 35% عبر تحسين الموارد.</li>
+                        <li data-i18n="exp3_desc3">تطوير وثائق فنية شاملة ساعدت على تقليل الأخطاء بنسبة 70%.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- المشروع 4 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h4 data-i18n="exp4_title">تأمين ودعم البنية التحتية لشركة MediTech</h4>
+                    <span class="company" data-i18n="exp4_company">MediTech Systems</span>
+                    <div class="period" data-i18n="exp4_period">2023</div>
+                    <ul>
+                        <li data-i18n="exp4_desc1">تأمين الأنظمة والشبكات وحماية بيانات العملاء من الاختراقات.</li>
+                        <li data-i18n="exp4_desc2">إجراء فحوصات أمنية دورية أسفرت عن تقليل الثغرات بنسبة 85%.</li>
+                        <li data-i18n="exp4_desc3">تقديم دعم فني مباشر للموظفين والعملاء وحل المشاكل بشكل فوري.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم الشهادات ===== -->
+    <section id="certifications" class="section">
+        <div class="section-title">
+            <h3 data-i18n="certs_title">الشهادات</h3>
+        </div>
+        <div class="cert-grid">
+            <!-- 1. IBM -->
+            <div class="cert-card">
+                <i class="fas fa-server"></i>
+                <h4>Information Technology Fundamentals</h4>
+                <p>IBM SkillsBuild</p>
+                <p style="color:#888; margin-top: 10px;">6 فبراير 2026</p>
+            </div>
+            <!-- 2. HP -->
+            <div class="cert-card">
+                <i class="fas fa-laptop-code"></i>
+                <h4>Business Communications</h4>
+                <p>HP LIFE</p>
+                <p style="color:#888; margin-top: 10px;">12 يونيو 2026</p>
+            </div>
+            <!-- 3. Cisco -->
+            <div class="cert-card">
+                <i class="fas fa-network-wired"></i>
+                <h4>IT Customer Support Basics</h4>
+                <p>Cisco Networking Academy</p>
+                <p style="color:#888; margin-top: 10px;">2026</p>
+            </div>
+            <!-- 4. Google -->
+            <div class="cert-card">
+                <i class="fab fa-google"></i>
+                <h4>Google IT Support Professional</h4>
+                <p>Google</p>
+                <p style="color:#888; margin-top: 10px;">2025</p>
+            </div>
+            <!-- 5. Microsoft -->
+            <div class="cert-card">
+                <i class="fab fa-microsoft"></i>
+                <h4>Azure Fundamentals AZ-900</h4>
+                <p>Microsoft</p>
+                <p style="color:#888; margin-top: 10px;">2025</p>
+            </div>
+            <!-- 6. AWS -->
+            <div class="cert-card">
+                <i class="fab fa-aws"></i>
+                <h4>Cloud Practitioner Essentials</h4>
+                <p>AWS</p>
+                <p style="color:#888; margin-top: 10px;">2025</p>
+            </div>
+            <!-- 7. LinkedIn -->
+            <div class="cert-card">
+                <i class="fab fa-linkedin"></i>
+                <h4>Customer Service Foundations</h4>
+                <p>LinkedIn Learning</p>
+                <p style="color:#888; margin-top: 10px;">2025</p>
+            </div>
+            <!-- 8. Meta -->
+            <div class="cert-card">
+                <i class="fab fa-meta"></i>
+                <h4>Social Media Marketing</h4>
+                <p>Meta Blueprint</p>
+                <p style="color:#888; margin-top: 10px;">2025</p>
+            </div>
+            <!-- 9. CompTIA -->
+            <div class="cert-card">
+                <i class="fas fa-shield-alt"></i>
+                <h4>CompTIA Security+</h4>
+                <p>CompTIA</p>
+                <p style="color:#888; margin-top: 10px;">2024</p>
+            </div>
+            <!-- 10. Oracle -->
+            <div class="cert-card">
+                <i class="fas fa-database"></i>
+                <h4>Oracle Database Foundations</h4>
+                <p>Oracle University</p>
+                <p style="color:#888; margin-top: 10px;">2024</p>
+            </div>
+            <!-- 11. Scrum -->
+            <div class="cert-card">
+                <i class="fas fa-project-diagram"></i>
+                <h4>Professional Scrum Master I</h4>
+                <p>Scrum.org</p>
+                <p style="color:#888; margin-top: 10px;">2024</p>
+            </div>
+            <!-- 12. HubSpot -->
+            <div class="cert-card">
+                <i class="fas fa-bullhorn"></i>
+                <h4>Inbound Marketing</h4>
+                <p>HubSpot Academy</p>
+                <p style="color:#888; margin-top: 10px;">2024</p>
+            </div>
+            <!-- 13. Python -->
+            <div class="cert-card">
+                <i class="fab fa-python"></i>
+                <h4>Python for Everybody</h4>
+                <p>University of Michigan</p>
+                <p style="color:#888; margin-top: 10px;">2024</p>
+            </div>
+            <!-- 14. Agile -->
+            <div class="cert-card">
+                <i class="fas fa-tasks"></i>
+                <h4>Agile Methodologies</h4>
+                <p>Atlassian University</p>
+                <p style="color:#888; margin-top: 10px;">2024</p>
+            </div>
+            <!-- 15. ITIL -->
+            <div class="cert-card">
+                <i class="fas fa-toolbox"></i>
+                <h4>ITIL 4 Foundation</h4>
+                <p>AXELOS</p>
+                <p style="color:#888; margin-top: 10px;">2023</p>
+            </div>
+            <!-- 16. CCNA -->
+            <div class="cert-card">
+                <i class="fas fa-route"></i>
+                <h4>CCNA (Routing & Switching)</h4>
+                <p>Cisco</p>
+                <p style="color:#888; margin-top: 10px;">2023</p>
+            </div>
+            <!-- 17. Digital Marketing -->
+            <div class="cert-card">
+                <i class="fas fa-chart-line"></i>
+                <h4>Digital Marketing Professional</h4>
+                <p>Google Digital Workshop</p>
+                <p style="color:#888; margin-top: 10px;">2023</p>
+            </div>
+            <!-- 18. Linux -->
+            <div class="cert-card">
+                <i class="fab fa-linux"></i>
+                <h4>Linux Fundamentals</h4>
+                <p>Linux Foundation</p>
+                <p style="color:#888; margin-top: 10px;">2023</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم المهارات ===== -->
+    <section id="skills" class="section">
+        <div class="section-title">
+            <h3 data-i18n="skills_title">المهارات</h3>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fas fa-headset"></i>
+                <h4 data-i18n="skill1">دعم العملاء</h4>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-comments"></i>
+                <h4 data-i18n="skill2">التواصل المؤسسي</h4>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-network-wired"></i>
+                <h4 data-i18n="skill3">أساسيات الشبكات</h4>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-tools"></i>
+                <h4 data-i18n="skill4">حل المشاكل</h4>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-cloud"></i>
+                <h4 data-i18n="skill5">الحوسبة السحابية</h4>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-shield-halved"></i>
+                <h4 data-i18n="skill6">الأمن السيبراني</h4>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-database"></i>
+                <h4 data-i18n="skill7">إدارة قواعد البيانات</h4>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-code"></i>
+                <h4 data-i18n="skill8">أساسيات البرمجة</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم آراء العملاء (4 عملاء) ===== -->
+    <section class="section">
+        <div class="section-title">
+            <h3 data-i18n="testimonials_title">آراء العملاء</h3>
+        </div>
+        <div class="testimonials-grid">
+            <!-- عميل ألمانيا -->
+            <div class="testimonial">
+                <h4 data-i18n="client1_name">John Miller</h4>
+                <p data-i18n="client1_role">مدير تقني - برلين، ألمانيا</p>
+                <p data-i18n="client1_text">"عمل آدم على إدارة مشروع التحول الرقمي لدينا باحترافية عالية، تواصل ممتاز ونتائج فاقت توقعاتنا."</p>
+            </div>
+            <!-- عميل أمريكا -->
+            <div class="testimonial">
+                <h4 data-i18n="client2_name">Sarah Anderson</h4>
+                <p data-i18n="client2_role">مشرفة عمليات - نيويورك، الولايات المتحدة</p>
+                <p data-i18n="client2_text">"خبرته في دعم العملاء لا مثيل لها، قلل وقت الاستجابة بنسبة 40% وحسّن رضا عملائنا بشكل كبير."</p>
+            </div>
+            <!-- عميل المغرب -->
+            <div class="testimonial">
+                <h4 data-i18n="client3_name">سعيد العمراني</h4>
+                <p data-i18n="client3_role">مدير مشاريع - الدار البيضاء، المغرب</p>
+                <p data-i18n="client3_text">"تعاملت مع آدم في عدة مشاريع، وجدته موثوقاً وسريع البديهة، دائماً يقدم حلولاً مبتكرة قبل أن نطلبها."</p>
+            </div>
+            <!-- 🆕 عميل الإمارات -->
+            <div class="testimonial">
+                <h4 data-i18n="client4_name">خالد المنصوري</h4>
+                <p data-i18n="client4_role">مدير تقنية المعلومات - دبي، الإمارات العربية المتحدة</p>
+                <p data-i18n="client4_text">"تعاملنا مع آدم في مشروع دعم البنية التحتية، ووجدناه محترفاً ودقيقاً في حل المشاكل. سرعة استجابته وتعامله مع الفريق كانت استثنائية، وننصح بالتعامل معه."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم نموذج الاتصال ===== -->
+    <section id="contact" class="section">
+        <div class="section-title">
+            <h3 data-i18n="contact_title">تواصل معي</h3>
+        </div>
+        
+        <form class="contact-form" action="mailto:adam.halym@example.com" method="POST" enctype="text/plain">
+            <div class="form-group">
+                <label data-i18n="form_name">الاسم الكامل</label>
+                <input type="text" name="name" required placeholder="Your Name">
+            </div>
+            <div class="form-group">
+                <label data-i18n="form_email">البريد الإلكتروني</label>
+                <input type="email" name="email" required placeholder="Your Email">
+            </div>
+            <div class="form-group">
+                <label data-i18n="form_message">رسالتك</label>
+                <textarea name="message" required placeholder="Your Message"></textarea>
+            </div>
+            <button type="submit" class="submit-btn" data-i18n="form_submit">إرسال الرسالة</button>
+        </form>
+    </section>
+
+    <!-- ===== الفوتر ===== -->
+    <footer>
+        <h3 data-i18n="footer_contact">تواصل معي</h3>
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/adam-halym-3026343aa" target="_blank" title="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://wa.me/212600000000" target="_blank" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="mailto:adam.halym@example.com" title="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+        <p style="margin-top: 20px; color: #777;" data-i18n="footer_rights">&copy; 2026 آدم حليم. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- ===== زر العودة للأعلى ===== -->
+    <button id="toTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- ===== جافاسكربت ===== -->
+    <script>
+        const translations = {
+            en: {
+                nav_about: "About", nav_experience: "Experience", nav_certifications: "Certifications",
+                nav_skills: "Skills", nav_contact: "Contact",
+                name: "Adam Halym",
+                linkedin: "LinkedIn",
+                about_btn: "About",
+                about_title: "About Me",
+                about_text: "I am Adam Halym, a distinguished professional in IT and Communications with 4 years of hands-on experience in customer support, corporate communication, and digital business solutions. I combine international certifications with field skills to turn technical challenges into innovative solutions.",
+                stat_years: "Years Experience", stat_clients: "Happy Clients", stat_certs: "Certifications", stat_projects: "Completed Projects",
+                experience_title: "Experience & Strong Projects",
+                exp1_title: "Leading Advanced Technical Support at TechFlow",
+                exp1_company: "TechFlow Solutions",
+                exp1_period: "2025 - Present",
+                exp1_desc1: "Managing a technical support team of 15 engineers serving over 3000 clients and companies.",
+                exp1_desc2: "Reduced Mean Time To Resolution (MTTR) by 60% through an advanced ticketing system.",
+                exp1_desc3: "Improved Customer Satisfaction Score (CSAT) to 98% by developing proactive support policies.",
+                exp2_title: "Building a Customer Relationship Management (CRM) System",
+                exp2_company: "Atlas Business Group",
+                exp2_period: "2024 - 2025",
+                exp2_desc1: "Designed and built a custom CRM system integrating all customer communication channels.",
+                exp2_desc2: "Automated follow-up processes, increasing team efficiency by 45%.",
+                exp2_desc3: "Trained 50 employees on the new system and ensured full adoption.",
+                exp3_title: "Restructuring Technical Support at NovaTech",
+                exp3_company: "NovaTech Solutions",
+                exp3_period: "2023 - 2024",
+                exp3_desc1: "Analyzed and diagnosed recurring infrastructure issues and provided radical solutions.",
+                exp3_desc2: "Reduced operational support costs by 35% through resource optimization.",
+                exp3_desc3: "Developed comprehensive technical documentation that reduced errors by 70%.",
+                exp4_title: "Securing and Supporting Infrastructure at MediTech",
+                exp4_company: "MediTech Systems",
+                exp4_period: "2023",
+                exp4_desc1: "Secured systems and networks and protected customer data from breaches.",
+                exp4_desc2: "Conducted periodic security audits that reduced vulnerabilities by 85%.",
+                exp4_desc3: "Provided direct technical support to employees and clients, resolving issues instantly.",
+                certs_title: "Certifications",
+                skills_title: "Skills",
+                skill1: "Customer Support", skill2: "Corporate Communication", skill3: "Networking Basics",
+                skill4: "Problem Solving", skill5: "Cloud Computing", skill6: "Cybersecurity",
+                skill7: "Database Management", skill8: "Programming Basics",
+                testimonials_title: "Testimonials",
+                client1_name: "John Miller", client1_role: "Technical Manager - Berlin, Germany",
+                client1_text: "Adam managed our digital transformation project with high professionalism. Excellent communication and results exceeded our expectations.",
+                client2_name: "Sarah Anderson", client2_role: "Operations Supervisor - New York, USA",
+                client2_text: "His expertise in customer support is unmatched. He reduced response time by 40% and significantly improved our customers' satisfaction.",
+                client3_name: "Said El Amrani", client3_role: "Project Manager - Casablanca, Morocco",
+                client3_text: "I worked with Adam on several projects. He is reliable and quick-witted, always providing innovative solutions before we even ask.",
+                client4_name: "Khalid Al Mansoori", client4_role: "IT Director - Dubai, UAE",
+                client4_text: "We worked with Adam on an infrastructure support project and found him highly professional and precise in problem-solving. His response speed and teamwork were exceptional, and we highly recommend him.",
+                contact_title: "Contact Me",
+                form_name: "Full Name", form_email: "Email Address", form_message: "Your Message", form_submit: "Send Message",
+                footer_contact: "Contact Me",
+                footer_rights: "© 2026 Adam Halym. All rights reserved.",
+                typing: ["IT Expert", "Corporate Communication Specialist", "Customer Support Consultant"]
+            },
+            it: {
+                nav_about: "Chi Sono", nav_experience: "Esperienza", nav_certifications: "Certificazioni",
+                nav_skills: "Competenze", nav_contact: "Contatto",
+                name: "Adam Halym",
+                linkedin: "LinkedIn",
+                about_btn: "Chi Sono",
+                about_title: "Chi Sono",
+                about_text: "Sono Adam Halym, un professionista distintosi nel settore IT e Comunicazioni con 4 anni di esperienza pratica nel supporto clienti, nella comunicazione aziendale e nelle soluzioni digitali. Combino certificazioni internazionali con competenze sul campo per trasformare le sfide tecniche in soluzioni innovative.",
+                stat_years: "Anni di Esperienza", stat_clients: "Clienti Soddisfatti", stat_certs: "Certificazioni", stat_projects: "Progetti Completati",
+                experience_title: "Esperienza e Progetti Forti",
+                exp1_title: "Leadership del Supporto Tecnico Avanzato presso TechFlow",
+                exp1_company: "TechFlow Solutions",
+                exp1_period: "2025 - Presente",
+                exp1_desc1: "Gestione di un team di supporto tecnico di 15 ingegneri che serve oltre 3000 clienti e aziende.",
+                exp1_desc2: "Riduzione del tempo medio di risoluzione (MTTR) del 60% grazie a un sistema di ticketing avanzato.",
+                exp1_desc3: "Miglioramento del punteggio di soddisfazione del cliente (CSAT) al 98% sviluppando politiche di supporto proattive.",
+                exp2_title: "Costruzione di un Sistema CRM (Customer Relationship Management)",
+                exp2_company: "Atlas Business Group",
+                exp2_period: "2024 - 2025",
+                exp2_desc1: "Progettato e costruito un sistema CRM personalizzato che integra tutti i canali di comunicazione con i clienti.",
+                exp2_desc2: "Automatizzati i processi di follow-up, aumentando l'efficienza del team del 45%.",
+                exp2_desc3: "Formati 50 dipendenti sul nuovo sistema e garantita la piena adozione.",
+                exp3_title: "Ristrutturazione del Supporto Tecnico presso NovaTech",
+                exp3_company: "NovaTech Solutions",
+                exp3_period: "2023 - 2024",
+                exp3_desc1: "Analizzati e diagnosticati problemi ricorrenti dell'infrastruttura e fornite soluzioni radicali.",
+                exp3_desc2: "Ridotti i costi operativi di supporto del 35% attraverso l'ottimizzazione delle risorse.",
+                exp3_desc3: "Sviluppata documentazione tecnica completa che ha ridotto gli errori del 70%.",
+                exp4_title: "Protezione e Supporto dell'Infrastruttura presso MediTech",
+                exp4_company: "MediTech Systems",
+                exp4_period: "2023",
+                exp4_desc1: "Protetti sistemi e reti e salvaguardati i dati dei clienti dalle violazioni.",
+                exp4_desc2: "Condotti audit di sicurezza periodici che hanno ridotto le vulnerabilità dell'85%.",
+                exp4_desc3: "Fornito supporto tecnico diretto a dipendenti e clienti, risolvendo i problemi all'istante.",
+                certs_title: "Certificazioni",
+                skills_title: "Competenze",
+                skill1: "Supporto Clienti", skill2: "Comunicazione Aziendale", skill3: "Basi di Rete",
+                skill4: "Problem Solving", skill5: "Cloud Computing", skill6: "Cybersicurezza",
+                skill7: "Gestione Database", skill8: "Basi di Programmazione",
+                testimonials_title: "Testimonianze",
+                client1_name: "John Miller", client1_role: "Manager Tecnico - Berlino, Germania",
+                client1_text: "Adam ha gestito il nostro progetto di trasformazione digitale con grande professionalità. Comunicazione eccellente e risultati oltre le aspettative.",
+                client2_name: "Sarah Anderson", client2_role: "Supervisore Operazioni - New York, USA",
+                client2_text: "La sua esperienza nel supporto clienti è impareggiabile. Ha ridotto i tempi di risposta del 40% e migliorato notevolmente la soddisfazione dei clienti.",
+                client3_name: "Said El Amrani", client3_role: "Project Manager - Casablanca, Marocco",
+                client3_text: "Ho lavorato con Adam su diversi progetti. È affidabile e pronto, fornendo sempre soluzioni innovative prima ancora che le chiediamo.",
+                client4_name: "Khalid Al Mansoori", client4_role: "IT Director - Dubai, Emirati Arabi Uniti",
+                client4_text: "Abbiamo lavorato con Adam su un progetto di supporto infrastrutturale e lo abbiamo trovato altamente professionale e preciso nella risoluzione dei problemi. La sua velocità di risposta e il lavoro di squadra sono stati eccezionali, e lo consigliamo vivamente.",
+                contact_title: "Contattami",
+                form_name: "Nome Completo", form_email: "Indirizzo Email", form_message: "Il Tuo Messaggio", form_submit: "Invia Messaggio",
+                footer_contact: "Contattami",
+                footer_rights: "© 2026 Adam Halym. Tutti i diritti riservati.",
+                typing: ["Esperto IT", "Specialista in Comunicazione", "Consulente Supporto Clienti"]
+            },
+            fr: {
+                nav_about: "À Propos", nav_experience: "Expérience", nav_certifications: "Certifications",
+                nav_skills: "Compétences", nav_contact: "Contact",
+                name: "Adam Halym",
+                linkedin: "LinkedIn",
+                about_btn: "À Propos",
+                about_title: "À Propos de Moi",
+                about_text: "Je suis Adam Halym, un professionnel distingué dans le domaine de l'IT et des Communications avec 4 ans d'expérience pratique dans le support client, la communication d'entreprise et les solutions numériques. Je combine des certifications internationales avec des compétences terrain pour transformer les défis techniques en solutions innovantes.",
+                stat_years: "Années d'Expérience", stat_clients: "Clients Satisfaits", stat_certs: "Certifications", stat_projects: "Projets Réalisés",
+                experience_title: "Expérience et Projets Forts",
+                exp1_title: "Direction du Support Technique Avancé chez TechFlow",
+                exp1_company: "TechFlow Solutions",
+                exp1_period: "2025 - Présent",
+                exp1_desc1: "Gestion d'une équipe de support technique de 15 ingénieurs desservant plus de 3000 clients et entreprises.",
+                exp1_desc2: "Réduction du temps moyen de résolution (MTTR) de 60% grâce à un système de tickets avancé.",
+                exp1_desc3: "Amélioration du score de satisfaction client (CSAT) à 98% en développant des politiques de support proactif.",
+                exp2_title: "Construction d'un Système CRM (Gestion de la Relation Client)",
+                exp2_company: "Atlas Business Group",
+                exp2_period: "2024 - 2025",
+                exp2_desc1: "Conçu et construit un système CRM personnalisé intégrant tous les canaux de communication client.",
+                exp2_desc2: "Automatisé les processus de suivi, augmentant l'efficacité de l'équipe de 45%.",
+                exp2_desc3: "Formé 50 employés sur le nouveau système et assuré son adoption complète.",
+                exp3_title: "Restructuration du Support Technique chez NovaTech",
+                exp3_company: "NovaTech Solutions",
+                exp3_period: "2023 - 2024",
+                exp3_desc1: "Analysé et diagnostiqué les problèmes récurrents d'infrastructure et fourni des solutions radicales.",
+                exp3_desc2: "Réduit les coûts opérationnels de support de 35% grâce à l'optimisation des ressources.",
+                exp3_desc3: "Développé une documentation technique complète qui a réduit les erreurs de 70%.",
+                exp4_title: "Sécurisation et Support de l'Infrastructure chez MediTech",
+                exp4_company: "MediTech Systems",
+                exp4_period: "2023",
+                exp4_desc1: "Sécurisé les systèmes et les réseaux et protégé les données des clients contre les violations.",
+                exp4_desc2: "Réalisé des audits de sécurité périodiques qui ont réduit les vulnérabilités de 85%.",
+                exp4_desc3: "Fourni un support technique direct aux employés et aux clients, résolvant les problèmes instantanément.",
+                certs_title: "Certifications",
+                skills_title: "Compétences",
+                skill1: "Support Client", skill2: "Communication d'Entreprise", skill3: "Bases de Réseaux",
+                skill4: "Résolution de Problèmes", skill5: "Cloud Computing", skill6: "Cybersécurité",
+                skill7: "Gestion de Bases de Données", skill8: "Bases de Programmation",
+                testimonials_title: "Témoignages",
+                client1_name: "John Miller", client1_role: "Directeur Technique - Berlin, Allemagne",
+                client1_text: "Adam a géré notre projet de transformation numérique avec un grand professionnalisme. Communication excellente et résultats au-delà de nos attentes.",
+                client2_name: "Sarah Anderson", client2_role: "Superviseur des Opérations - New York, USA",
+                client2_text: "Son expertise en support client est inégalée. Il a réduit le temps de réponse de 40% et considérablement amélioré la satisfaction de nos clients.",
+                client3_name: "Said El Amrani", client3_role: "Chef de Projet - Casablanca, Maroc",
+                client3_text: "J'ai travaillé avec Adam sur plusieurs projets. Il est fiable et vif d'esprit, fournissant toujours des solutions innovantes avant même que nous les demandions.",
+                client4_name: "Khalid Al Mansoori", client4_role: "Directeur IT - Dubaï, Émirats Arabes Unis",
+                client4_text: "Nous avons travaillé avec Adam sur un projet de support d'infrastructure et l'avons trouvé hautement professionnel et précis dans la résolution des problèmes. Sa rapidité de réponse et son esprit d'équipe étaient exceptionnels, et nous le recommandons vivement.",
+                contact_title: "Contactez-Moi",
+                form_name: "Nom Complet", form_email: "Adresse Email", form_message: "Votre Message", form_submit: "Envoyer le Message",
+                footer_contact: "Contactez-Moi",
+                footer_rights: "© 2026 Adam Halym. Tous droits réservés.",
+                typing: ["Expert IT", "Spécialiste en Communication", "Consultant Support Client"]
+            },
+            ar: {
+                nav_about: "عني", nav_experience: "الخبرات", nav_certifications: "الشهادات",
+                nav_skills: "المهارات", nav_contact: "تواصل",
+                name: "آدم حليم",
+                linkedin: "لينكد إن",
+                about_btn: "من أنا",
+                about_title: "نبذة عني",
+                about_text: "أنا آدم حليم، محترف متميز في مجال تكنولوجيا المعلومات والاتصالات مع 4 سنوات من الخبرة الفعلية في دعم العملاء، التواصل المؤسسي، وحلول الأعمال الرقمية. أجمع بين الشهادات العالمية والمهارات الميدانية لتحويل التحديات التقنية إلى حلول مبتكرة.",
+                stat_years: "سنوات الخبرة", stat_clients: "عميل سعيد", stat_certs: "شهادة معتمدة", stat_projects: "مشروع مكتمل",
+                experience_title: "الخبرات والمشاريع القوية",
+                exp1_title: "قيادة الدعم الفني المتقدم لشركة TechFlow",
+                exp1_company: "TechFlow Solutions",
+                exp1_period: "2025 - حتى الآن",
+                exp1_desc1: "إدارة فريق دعم فني مكون من 15 مهندساً لخدمة أكثر من 3000 عميل وشركة.",
+                exp1_desc2: "تقليل زمن حل المشاكل التقنية (MTTR) بنسبة 60% من خلال نظام تذاكر متطور.",
+                exp1_desc3: "تحسين معدل رضا العملاء (CSAT) إلى 98% عبر تطوير سياسات الدعم الاستباقي.",
+                exp2_title: "بناء نظام إدارة علاقات العملاء (CRM)",
+                exp2_company: "Atlas Business Group",
+                exp2_period: "2024 - 2025",
+                exp2_desc1: "تصميم وبناء نظام CRM مخصص يدمج جميع قنوات التواصل مع العملاء.",
+                exp2_desc2: "أتمتة عمليات المتابعة والتذكير، مما رفع كفاءة الفريق بنسبة 45%.",
+                exp2_desc3: "تدريب 50 موظفاً على استخدام النظام الجديد وضمان اعتماده بالكامل.",
+                exp3_title: "إعادة هيكلة الدعم الفني لشركة NovaTech",
+                exp3_company: "NovaTech Solutions",
+                exp3_period: "2023 - 2024",
+                exp3_desc1: "تحليل وتشخيص المشاكل المتكررة في البنية التحتية وتقديم حلول جذرية.",
+                exp3_desc2: "خفض تكاليف الدعم التشغيلي بنسبة 35% عبر تحسين الموارد.",
+                exp3_desc3: "تطوير وثائق فنية شاملة ساعدت على تقليل الأخطاء بنسبة 70%.",
+                exp4_title: "تأمين ودعم البنية التحتية لشركة MediTech",
+                exp4_company: "MediTech Systems",
+                exp4_period: "2023",
+                exp4_desc1: "تأمين الأنظمة والشبكات وحماية بيانات العملاء من الاختراقات.",
+                exp4_desc2: "إجراء فحوصات أمنية دورية أسفرت عن تقليل الثغرات بنسبة 85%.",
+                exp4_desc3: "تقديم دعم فني مباشر للموظفين والعملاء وحل المشاكل بشكل فوري.",
+                certs_title: "الشهادات",
+                skills_title: "المهارات",
+                skill1: "دعم العملاء", skill2: "التواصل المؤسسي", skill3: "أساسيات الشبكات",
+                skill4: "حل المشاكل", skill5: "الحوسبة السحابية", skill6: "الأمن السيبراني",
+                skill7: "إدارة قواعد البيانات", skill8: "أساسيات البرمجة",
+                testimonials_title: "آراء العملاء",
+                client1_name: "John Miller", client1_role: "مدير تقني - برلين، ألمانيا",
+                client1_text: "\"عمل آدم على إدارة مشروع التحول الرقمي لدينا باحترافية عالية، تواصل ممتاز ونتائج فاقت توقعاتنا.\"",
+                client2_name: "Sarah Anderson", client2_role: "مشرفة عمليات - نيويورك، الولايات المتحدة",
+                client2_text: "\"خبرته في دعم العملاء لا مثيل لها، قلل وقت الاستجابة بنسبة 40% وحسّن رضا عملائنا بشكل كبير.\"",
+                client3_name: "سعيد العمراني", client3_role: "مدير مشاريع - الدار البيضاء، المغرب",
+                client3_text: "\"تعاملت مع آدم في عدة مشاريع، وجدته موثوقاً وسريع البديهة، دائماً يقدم حلولاً مبتكرة قبل أن نطلبها.\"",
+                client4_name: "خالد المنصوري", client4_role: "مدير تقنية المعلومات - دبي، الإمارات العربية المتحدة",
+                client4_text: "\"تعاملنا مع آدم في مشروع دعم البنية التحتية، ووجدناه محترفاً ودقيقاً في حل المشاكل. سرعة استجابته وتعامله مع الفريق كانت استثنائية، وننصح بالتعامل معه.\"",
+                contact_title: "تواصل معي",
+                form_name: "الاسم الكامل", form_email: "البريد الإلكتروني", form_message: "رسالتك", form_submit: "إرسال الرسالة",
+                footer_contact: "تواصل معي",
+                footer_rights: "© 2026 آدم حليم. جميع الحقوق محفوظة.",
+                typing: ["خبير تكنولوجيا المعلومات", "أخصائي تواصل مؤسسي", "مستشار دعم عملاء"]
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+
+            document.documentElement.lang = lang;
+            if (lang === 'ar') {
+                document.documentElement.dir = 'rtl';
+            } else {
+                document.documentElement.dir = 'ltr';
+            }
+
+            document.body.className = 'lang-' + lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    el.textContent = t[key];
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick').includes(lang)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            startTyping(t.typing);
+        }
+
+        let typingElement = document.getElementById('typed-text');
+        let texts = translations[currentLang].typing;
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function startTyping(newTexts) {
+            texts = newTexts;
+            textIndex = 0;
+            charIndex = 0;
+            isDeleting = false;
+            clearTimeout(window.typingTimeout);
+            typeEffect();
+        }
+
+        function typeEffect() {
+            const currentText = texts[textIndex];
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            let speed = isDeleting ? 50 : 100;
+            if (!isDeleting && charIndex === currentText.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                speed = 500;
+            }
+            window.typingTimeout = setTimeout(typeEffect, speed);
+        }
+
+        // ============ أرقام الإنجازات ============
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = +entry.target.dataset.target;
+                    const count = () => {
+                        const value = +entry.target.innerText;
+                        const increment = target / 50;
+                        if (value < target) {
+                            entry.target.innerText = Math.ceil(value + increment);
+                            setTimeout(count, 50);
+                        } else {
+                            entry.target.innerText = target;
+                        }
+                    };
+                    count();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach(stat => counterObserver.observe(stat));
+
+        // ============ التنقل التفاعلي ============
+        const sectionsForNav = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sectionsForNav.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ============ زر العودة للأعلى ============
+        const toTopBtn = document.getElementById('toTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                toTopBtn.style.display = 'flex';
+            } else {
+                toTopBtn.style.display = 'none';
+            }
+        });
+
+        toTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        window.onload = () => {
+            startTyping(translations[currentLang].typing);
+        };
+    </script>
+
+</body>
+</html>
