@@ -496,7 +496,7 @@
             color: var(--text-color);
         }
 
-        /* ===== آراء العملاء (4 عملاء) ===== */
+        /* ===== آراء العملاء ===== */
         .testimonials-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1002,31 +1002,27 @@
         </div>
     </section>
 
-    <!-- ===== قسم آراء العملاء (4 عملاء) ===== -->
+    <!-- ===== قسم آراء العملاء ===== -->
     <section class="section">
         <div class="section-title">
             <h3 data-i18n="testimonials_title">آراء العملاء</h3>
         </div>
         <div class="testimonials-grid">
-            <!-- عميل ألمانيا -->
             <div class="testimonial">
                 <h4 data-i18n="client1_name">John Miller</h4>
                 <p data-i18n="client1_role">مدير تقني - برلين، ألمانيا</p>
                 <p data-i18n="client1_text">"عمل آدم على إدارة مشروع التحول الرقمي لدينا باحترافية عالية، تواصل ممتاز ونتائج فاقت توقعاتنا."</p>
             </div>
-            <!-- عميل أمريكا -->
             <div class="testimonial">
                 <h4 data-i18n="client2_name">Sarah Anderson</h4>
                 <p data-i18n="client2_role">مشرفة عمليات - نيويورك، الولايات المتحدة</p>
                 <p data-i18n="client2_text">"خبرته في دعم العملاء لا مثيل لها، قلل وقت الاستجابة بنسبة 40% وحسّن رضا عملائنا بشكل كبير."</p>
             </div>
-            <!-- عميل المغرب -->
             <div class="testimonial">
                 <h4 data-i18n="client3_name">سعيد العمراني</h4>
                 <p data-i18n="client3_role">مدير مشاريع - الدار البيضاء، المغرب</p>
                 <p data-i18n="client3_text">"تعاملت مع آدم في عدة مشاريع، وجدته موثوقاً وسريع البديهة، دائماً يقدم حلولاً مبتكرة قبل أن نطلبها."</p>
             </div>
-            <!-- 🆕 عميل الإمارات -->
             <div class="testimonial">
                 <h4 data-i18n="client4_name">خالد المنصوري</h4>
                 <p data-i18n="client4_role">مدير تقنية المعلومات - دبي، الإمارات العربية المتحدة</p>
@@ -1041,7 +1037,8 @@
             <h3 data-i18n="contact_title">تواصل معي</h3>
         </div>
         
-        <form class="contact-form" action="mailto:adam.halym@example.com" method="POST" enctype="text/plain">
+        <!-- ✅ تم تعديل الـ action إلى الإيميل الحقيقي -->
+        <form class="contact-form" action="mailto:adam.halym.edu@gmail.com" method="POST" enctype="text/plain">
             <div class="form-group">
                 <label data-i18n="form_name">الاسم الكامل</label>
                 <input type="text" name="name" required placeholder="Your Name">
@@ -1058,17 +1055,19 @@
         </form>
     </section>
 
-    <!-- ===== الفوتر ===== -->
+    <!-- ===== الفوتر (الروابط المصححة) ===== -->
     <footer>
         <h3 data-i18n="footer_contact">تواصل معي</h3>
         <div class="social-icons">
             <a href="https://www.linkedin.com/in/adam-halym-3026343aa" target="_blank" title="LinkedIn">
                 <i class="fab fa-linkedin"></i>
             </a>
-            <a href="https://wa.me/212600000000" target="_blank" title="WhatsApp">
+            <!-- ✅ تم تصحيح رابط واتساب إلى الرقم الدولي 212779088926 -->
+            <a href="https://wa.me/212779088926" target="_blank" title="WhatsApp">
                 <i class="fab fa-whatsapp"></i>
             </a>
-            <a href="mailto:adam.halym@example.com" title="Email">
+            <!-- ✅ تم تصحيح رابط الإيميل -->
+            <a href="mailto:adam.halym.edu@gmail.com" title="Email">
                 <i class="fas fa-envelope"></i>
             </a>
         </div>
