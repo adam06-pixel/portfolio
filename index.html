@@ -520,61 +520,51 @@
             margin-top: 10px;
         }
 
-        /* ===== نموذج الاتصال ===== */
-        .contact-form {
-            max-width: 600px;
-            margin: 0 auto;
+        /* ===== قسم التواصل (بدون نموذج - أزرار كبيرة فقط) ===== */
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
         }
 
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid var(--border-color);
-            border-radius: 10px;
+        .contact-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
             background: var(--light-gray);
+            border: 2px solid var(--border-color);
+            text-decoration: none;
             color: var(--text-color);
-            font-size: 1rem;
-            font-family: inherit;
-            transition: border-color 0.3s;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
 
-        .form-group input:focus, .form-group textarea:focus {
-            border-color: var(--text-color);
-            outline: none;
+        .contact-btn i {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
         }
 
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
+        .contact-btn span {
+            font-weight: 700;
+            font-size: 1.1rem;
         }
 
-        .submit-btn {
-            width: 100%;
-            padding: 15px;
+        .contact-btn:hover {
+            transform: translateY(-10px);
             background: var(--text-color);
             color: #ffffff;
-            border: none;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
         }
 
-        .submit-btn:hover {
-            background: #333;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        .contact-btn:hover i {
+            transform: scale(1.2);
         }
 
         /* ===== الفوتر ===== */
@@ -594,15 +584,15 @@
         }
 
         footer .social-icons a {
-            width: 60px;
-            height: 60px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             background: var(--light-gray);
             display: flex;
             justify-content: center;
             align-items: center;
             color: var(--text-color);
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             transition: all 0.3s;
             text-decoration: none;
         }
@@ -664,6 +654,24 @@
             .btn { padding: 10px 24px; font-size: 1rem; }
             .profile-wrapper { width: 180px; height: 180px; }
             .skills-grid { grid-template-columns: 1fr; }
+
+            /* تعديل أزرار التواصل على الموبايل */
+            .contact-options {
+                gap: 20px;
+            }
+
+            .contact-btn {
+                width: 120px;
+                height: 120px;
+            }
+
+            .contact-btn i {
+                font-size: 2.5rem;
+            }
+
+            .contact-btn span {
+                font-size: 0.9rem;
+            }
 
             .timeline::after {
                 right: 10px;
@@ -1031,42 +1039,43 @@
         </div>
     </section>
 
-    <!-- ===== قسم نموذج الاتصال ===== -->
+    <!-- ===== قسم التواصل (بدون نموذج - أزرار كبيرة فقط) ===== -->
     <section id="contact" class="section">
         <div class="section-title">
             <h3 data-i18n="contact_title">تواصل معي</h3>
         </div>
         
-        <!-- ✅ تم تعديل الـ action إلى الإيميل الحقيقي -->
-        <form class="contact-form" action="mailto:adam.halym.edu@gmail.com" method="POST" enctype="text/plain">
-            <div class="form-group">
-                <label data-i18n="form_name">الاسم الكامل</label>
-                <input type="text" name="name" required placeholder="Your Name">
-            </div>
-            <div class="form-group">
-                <label data-i18n="form_email">البريد الإلكتروني</label>
-                <input type="email" name="email" required placeholder="Your Email">
-            </div>
-            <div class="form-group">
-                <label data-i18n="form_message">رسالتك</label>
-                <textarea name="message" required placeholder="Your Message"></textarea>
-            </div>
-            <button type="submit" class="submit-btn" data-i18n="form_submit">إرسال الرسالة</button>
-        </form>
+        <div class="contact-options">
+            <!-- زر واتساب -->
+            <a href="https://wa.me/212779088926" target="_blank" class="contact-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            
+            <!-- زر لينكد إن -->
+            <a href="https://www.linkedin.com/in/adam-halym-3026343aa" target="_blank" class="contact-btn">
+                <i class="fab fa-linkedin"></i>
+                <span>LinkedIn</span>
+            </a>
+            
+            <!-- زر الإيميل -->
+            <a href="mailto:adam.halym.edu@gmail.com" class="contact-btn">
+                <i class="fas fa-envelope"></i>
+                <span>Email</span>
+            </a>
+        </div>
     </section>
 
-    <!-- ===== الفوتر (الروابط المصححة) ===== -->
+    <!-- ===== الفوتر ===== -->
     <footer>
         <h3 data-i18n="footer_contact">تواصل معي</h3>
         <div class="social-icons">
             <a href="https://www.linkedin.com/in/adam-halym-3026343aa" target="_blank" title="LinkedIn">
                 <i class="fab fa-linkedin"></i>
             </a>
-            <!-- ✅ تم تصحيح رابط واتساب إلى الرقم الدولي 212779088926 -->
             <a href="https://wa.me/212779088926" target="_blank" title="WhatsApp">
                 <i class="fab fa-whatsapp"></i>
             </a>
-            <!-- ✅ تم تصحيح رابط الإيميل -->
             <a href="mailto:adam.halym.edu@gmail.com" title="Email">
                 <i class="fas fa-envelope"></i>
             </a>
@@ -1129,7 +1138,6 @@
                 client4_name: "Khalid Al Mansoori", client4_role: "IT Director - Dubai, UAE",
                 client4_text: "We worked with Adam on an infrastructure support project and found him highly professional and precise in problem-solving. His response speed and teamwork were exceptional, and we highly recommend him.",
                 contact_title: "Contact Me",
-                form_name: "Full Name", form_email: "Email Address", form_message: "Your Message", form_submit: "Send Message",
                 footer_contact: "Contact Me",
                 footer_rights: "© 2026 Adam Halym. All rights reserved.",
                 typing: ["IT Expert", "Corporate Communication Specialist", "Customer Support Consultant"]
@@ -1183,7 +1191,6 @@
                 client4_name: "Khalid Al Mansoori", client4_role: "IT Director - Dubai, Emirati Arabi Uniti",
                 client4_text: "Abbiamo lavorato con Adam su un progetto di supporto infrastrutturale e lo abbiamo trovato altamente professionale e preciso nella risoluzione dei problemi. La sua velocità di risposta e il lavoro di squadra sono stati eccezionali, e lo consigliamo vivamente.",
                 contact_title: "Contattami",
-                form_name: "Nome Completo", form_email: "Indirizzo Email", form_message: "Il Tuo Messaggio", form_submit: "Invia Messaggio",
                 footer_contact: "Contattami",
                 footer_rights: "© 2026 Adam Halym. Tutti i diritti riservati.",
                 typing: ["Esperto IT", "Specialista in Comunicazione", "Consulente Supporto Clienti"]
@@ -1237,7 +1244,6 @@
                 client4_name: "Khalid Al Mansoori", client4_role: "Directeur IT - Dubaï, Émirats Arabes Unis",
                 client4_text: "Nous avons travaillé avec Adam sur un projet de support d'infrastructure et l'avons trouvé hautement professionnel et précis dans la résolution des problèmes. Sa rapidité de réponse et son esprit d'équipe étaient exceptionnels, et nous le recommandons vivement.",
                 contact_title: "Contactez-Moi",
-                form_name: "Nom Complet", form_email: "Adresse Email", form_message: "Votre Message", form_submit: "Envoyer le Message",
                 footer_contact: "Contactez-Moi",
                 footer_rights: "© 2026 Adam Halym. Tous droits réservés.",
                 typing: ["Expert IT", "Spécialiste en Communication", "Consultant Support Client"]
@@ -1291,7 +1297,6 @@
                 client4_name: "خالد المنصوري", client4_role: "مدير تقنية المعلومات - دبي، الإمارات العربية المتحدة",
                 client4_text: "\"تعاملنا مع آدم في مشروع دعم البنية التحتية، ووجدناه محترفاً ودقيقاً في حل المشاكل. سرعة استجابته وتعامله مع الفريق كانت استثنائية، وننصح بالتعامل معه.\"",
                 contact_title: "تواصل معي",
-                form_name: "الاسم الكامل", form_email: "البريد الإلكتروني", form_message: "رسالتك", form_submit: "إرسال الرسالة",
                 footer_contact: "تواصل معي",
                 footer_rights: "© 2026 آدم حليم. جميع الحقوق محفوظة.",
                 typing: ["خبير تكنولوجيا المعلومات", "أخصائي تواصل مؤسسي", "مستشار دعم عملاء"]
